@@ -1,0 +1,116 @@
+You should always check the site-specific guidance on running jobs for each HPC.
+
+
+## Demo: NERSC Perlmutter
+
+If you have not yet installed Triumvirate, read through this [wiki](https://github.com/MikeSWang/Triumvirate/wiki/Installation-on-HPC) first.
+
+
+### Runtime module dependencies
+
+The following modules are also runtime dependencies:
+```
+module load gsl cray-fftw
+```
+
+
+### OpenMP parallelisation
+
+Specify the number of threads in your batch script:
+```
+#SBATCH --cpus-per-task=<num-threads>
+```
+
+To be certain the correct number of threads are used, also add the following lines:
+```
+#SBATCH --ntasks-per-node=1
+
+export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
+
+```
+
+`--ntasks-per-node=1` ensures that only one process using `<num-threads>` threads is run when you have been allocated an entire node of more than your requested CPU cores. The environmental variable `SLURM_CPUS_PER_TASK` is automatically set to `<num-threads>` in the Slurm directive.
+
+We recommend a value of `<num-threads>` that is no greater than 16 on NERSC Perlmutter (for Triumvirate versions up to 0.2.2 as of August 2023).
+
+
+### Log messages
+
+Triumvirate records log messages for tracking purposes. To make the log messages appear in `stdout` as soon as possible, add the `--unbuffered` option to `srun` for whatever command you execute, e.g.
+```
+srun --unbuffered triumvirate[...]
+```
+or
+```
+srun --unbuffered python[...]
+```
+
+### Sample batch script
+
+As an example (which may require modification for your own use), here is a simplified batch script I use to execute the C++ program:
+```
+#!/bin/bash
+
+#SBATCH --job-name=triumvirate
+#SBATCH --qos=shared
+#SBATCH --constraint=cpu
+#SBATCH --time=06:00:00
+#SBATCH --mem=128G
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=12
+
+
+# -- Set-up --------------------------------------------------------------
+
+cd <repo>
+
+module load gsl
+module load cray-fftw
+
+exe=build/bin/triumvirate
+if [ ! -f ${exe} ]; then
+    make clean
+    make -j cppappbuild useomp=true
+fi
+
+export OMP_NUM_THREADS=12  # $SLURM_CPUS_PER_TASK
+
+
+# -- Run -----------------------------------------------------------------
+
+srun --unbuffered ${exe} <parameter-file.ini>
+
+```
+[`--ntasks=1` is specified here instead of `--ntasks-per-node` as only one node is requested/allocated so the effects are the same.]
+
+You can adapt it to run the installed Python package:
+```
+#!/bin/bash
+
+#SBATCH --job-name=triumvirate
+#SBATCH --qos=shared
+#SBATCH --constraint=cpu
+#SBATCH --time=06:00:00
+#SBATCH --mem=128G
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=12
+
+
+# -- Set-up --------------------------------------------------------------
+
+cd <repo>
+
+module load gsl
+module load cray-fftw
+
+export OMP_NUM_THREADS=12  # $SLURM_CPUS_PER_TASK
+
+
+# -- Run -----------------------------------------------------------------
+
+srun --unbuffered python <python-script> <parameter-file.yml>
+
+```
+where `<python-scripts>` is your Python script that uses Triumvirate.
+
+Needless to say, <parameter-file.ini> and <parameter-file.yml> are the parameter files read by the C++/Python program. See the [official documentation](https://triumvirate.readthedocs.io) for more details.
