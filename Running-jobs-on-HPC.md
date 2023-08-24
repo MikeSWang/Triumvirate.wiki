@@ -8,7 +8,7 @@ If you have not yet installed Triumvirate, read through this [wiki](https://gith
 
 ### Runtime module dependencies
 
-The following modules are also runtime dependencies:
+The following build dependencies also appear to be runtime dependencies:
 ```
 module load gsl cray-fftw
 ```
