@@ -1,6 +1,6 @@
 On HPCs (such as NERSC Perlmutter), it is recommended that you install Triumvirate in development mode (see below) in a clean environment without sourcing an external environment, as solutions to installation within external environments are individual to that environment.
 
-🔔 Installation instructions for the `cosmodesi` environment on NERSC Perlmutter will be provided in the near future.
+🔔 Installation instructions under the `cosmodesi` environment on NERSC Perlmutter are in this [wiki](https://github.com/MikeSWang/Triumvirate/wiki/Interaction-with-the-%60cosmodesi%60-environment-(NERSC-Perlmutter-only)).
 
 
 ## Clone the repository
