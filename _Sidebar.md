@@ -4,7 +4,7 @@
 * Use with HPCs
   - [Installation on HPC][hpc-install]
   - [Running jobs on HPC][hpc-run]
-  - [Interaction with `cosmo-desi`][hpc-env-cosmodesi]
+  - [Interaction with `cosmodesi`][hpc-env-cosmodesi]
 
 [home]: https://github.com/MikeSWang/Triumvirate/wiki
 [hpc-install]: https://github.com/MikeSWang/Triumvirate/wiki/Installation-on-HPC
