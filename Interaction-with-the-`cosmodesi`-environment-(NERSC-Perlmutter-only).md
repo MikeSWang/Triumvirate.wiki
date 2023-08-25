@@ -1,4 +1,4 @@
-The following guide is specific to NERSC Perlmutter and concerns the installation of Triumvirate under the `cosmodesi` environment. It has been tested on a single user's account and does not guarantee success for other users depending on their setup; nonetheless it should help.
+The following guide is specific to NERSC Perlmutter and concerns the installation of Triumvirate under the `cosmodesi` environment. It has been tested on a single user's account and does not guarantee success for other users depending on their set-up; nonetheless it should help.
 
 
 ## Set up the environment
@@ -20,22 +20,6 @@ Load the necessary dependency modules (namely GSL & FFTW3):
 $ module load gsl cray-fftw
 ```
 
-
-### ⚠️ Caution: GSL dependency
-
-The last time I checked, GSL was made available by the command above and the `Makefile` automatically extracts the required compilation flags. Yet now on Perlmutter it seems to be missing despite `module list` lists `gsl/2.7`: the environmental variable `GSL_ROOT` corresponds to a non-existent directory.
-
-To circumvent this, install `pkg-config` and `gsl` Conda packages:
-```console
-$ conda install [-c conda-forge] pkg-config gsl -y
-```
-(note this installs a version of `pkg-config` and `gsl` separate from the system-provided ones).
-
-Add the GSL library to `LD_LIBRARY_PATH`:
-```console
-$ export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:$(echo $(echo $(pkg-config --libs-only-L gsl) | sed 's/^-L//g'))
-```
-This step is also needed whenever you run Triumvirate in a new shell session.
 
 ## Install Triumvirate
 
