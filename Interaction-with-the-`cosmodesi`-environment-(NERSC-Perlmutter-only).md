@@ -23,7 +23,7 @@ $ module load gsl cray-fftw
 
 ## Install Triumvirate
 
-Clone the latest release/current repository with git, e.g.
+Clone the latest release/current repository with Git, e.g.
 ```
 git clone https://github.com/MikeSWang/Triumvirate.git
 ```
