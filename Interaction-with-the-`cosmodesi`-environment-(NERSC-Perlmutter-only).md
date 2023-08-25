@@ -27,7 +27,7 @@ Clone the latest release/current repository with Git, e.g.
 ```
 git clone https://github.com/MikeSWang/Triumvirate.git
 ```
-(remove any previous downloads in case of contamination).
+(also remove any previous downloads first in case of contamination).
 
 Enter the cloned repository, and proceed with installation in development mode as usual through `make`:
 ```console
