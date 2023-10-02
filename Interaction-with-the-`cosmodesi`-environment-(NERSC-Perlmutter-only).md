@@ -20,12 +20,17 @@ Load the necessary dependency modules (namely GSL & FFTW3):
 $ module load gsl cray-fftw
 ```
 
+Needless to say, if Python is used the relevant module should also be loaded:
+```console
+$ module load python
+```
+
 
 ## Install Triumvirate
 
 Clone the latest release/current repository with Git, e.g.
-```
-git clone https://github.com/MikeSWang/Triumvirate.git
+```console
+$ git clone https://github.com/MikeSWang/Triumvirate.git
 ```
 (also remove any previous downloads first in case of contamination).
 
