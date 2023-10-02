@@ -27,15 +27,21 @@ Specify the number of threads in your batch script:
 
 To be certain the correct number of threads are used, also add the following lines:
 ```
-#SBATCH --ntasks-per-node=1
+#SBATCH --ntasks=1
 
 export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
 
 ```
 
-`--ntasks-per-node=1` ensures that only one process using `<num-threads>` threads is run when you have been allocated an entire node of more than your requested CPU cores. The environmental variable `SLURM_CPUS_PER_TASK` is automatically set to `<num-threads>` in the Slurm directive.
+`--ntasks=1` ensures that only one process using `<num-threads>` threads is run when you have been allocated an entire node of more than your requested CPU cores. The environmental variable `SLURM_CPUS_PER_TASK` is automatically set to `<num-threads>` in the Slurm directive.
 
-We recommend a value of `<num-threads>` that is no greater than 16 on NERSC Perlmutter (for Triumvirate versions up to 0.2.2 as of August 2023).
+We recommend a value of `<num-threads>` that is no greater than 32 on NERSC Perlmutter for Triumvirate versions >0.2.2 as of October 2023 (and no greater than 16 for earlier versions).
+
+In addition, the following process affinity settings are found to be performant:
+```
+export OMP_PLACES=threads
+export OMP_PROC_BIND=spread
+```
 
 
 ### Log messages
@@ -61,7 +67,7 @@ As an example (which may require modification for your own use), here is a simpl
 #SBATCH --time=06:00:00
 #SBATCH --mem=128G
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=12
+#SBATCH --cpus-per-task=32
 
 
 # -- Set-up --------------------------------------------------------------
@@ -77,7 +83,9 @@ if [ ! -f ${exe} ]; then
     make -j cppappbuild useomp=true
 fi
 
-export OMP_NUM_THREADS=12  # $SLURM_CPUS_PER_TASK
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
+export OMP_PLACES=threads
+export OMP_PROC_BIND=spread
 
 
 # -- Run -----------------------------------------------------------------
@@ -85,7 +93,6 @@ export OMP_NUM_THREADS=12  # $SLURM_CPUS_PER_TASK
 srun --unbuffered ${exe} <parameter-file.ini>
 
 ```
-[`--ntasks=1` is specified here instead of `--ntasks-per-node` as only one node is requested/allocated so the effects are the same.]
 
 You can adapt it to run the installed Python package:
 ```
@@ -107,7 +114,9 @@ cd <repo>
 module load gsl
 module load cray-fftw
 
-export OMP_NUM_THREADS=12  # $SLURM_CPUS_PER_TASK
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
+export OMP_PLACES=threads
+export OMP_PROC_BIND=spread
 
 
 # -- Run -----------------------------------------------------------------
@@ -115,6 +124,7 @@ export OMP_NUM_THREADS=12  # $SLURM_CPUS_PER_TASK
 srun --unbuffered python <python-script> <parameter-file.yml>
 
 ```
-where `<python-scripts>` is your Python script that uses Triumvirate.
+where `<python-scripts>` is your Python script that uses Triumvirate
+and parses the parameter file.
 
 Needless to say, <parameter-file.ini> and <parameter-file.yml> are the parameter files read by the C++/Python program. See the [official documentation](https://triumvirate.readthedocs.io) for more details.
