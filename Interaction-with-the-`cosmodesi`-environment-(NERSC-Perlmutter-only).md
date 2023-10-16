@@ -15,15 +15,12 @@ $ source activate cosmodesi-trv
 ```
 (`source activate` instead of `conda activate` here seems to work).
 
-Load the necessary dependency modules (namely GSL & FFTW3):
+Load the necessary dependency modules (namely FFTW3):
 ```console
-$ module load gsl cray-fftw
+$ module load cray-fftw
 ```
 
-Needless to say, if Python is used the relevant module should also be loaded:
-```console
-$ module load python
-```
+❕ GSL was treated as a module before on NERSC, but it is now a system-wide library that does not need to be explicitly loaded. Since the `cosmodesi` contains Python/Conda, Python also does not need to be loaded as a module.
 
 
 ## Install Triumvirate
