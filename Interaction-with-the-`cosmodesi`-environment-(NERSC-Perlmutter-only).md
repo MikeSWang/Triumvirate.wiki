@@ -25,7 +25,7 @@ $ module load cray-fftw
 
 ## Install Triumvirate
 
-Clone the latest release/current repository with Git, e.g.
+If you haven't done so already, clone the latest release/current repository with Git, e.g.
 ```console
 $ git clone https://github.com/MikeSWang/Triumvirate.git
 ```
@@ -33,6 +33,7 @@ $ git clone https://github.com/MikeSWang/Triumvirate.git
 
 Enter the cloned repository, and proceed with installation in development mode as usual through `make`:
 ```console
+$ make clean
 $ make -j install useomp=true
 ```
 
