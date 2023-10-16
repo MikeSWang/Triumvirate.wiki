@@ -17,10 +17,13 @@ cd Triumvirate/
 
 Load the necessary HPC software modules which may include the compiler/package manager and dependencies such as OpenMP, GSL and FFTW.
 
-For NERSC Perlmutter, the following are needed:
+For NERSC Perlmutter, the following is/are needed:
 ```
-module load gsl cray-fftw
+module load cray-fftw
 ```
+
+❕ GSL was treated as a module before on NERSC, but it is now a system-wide library that does not need to be explicitly loaded.
+
 If you use the Python interface of Triumvirate, you also need the Python/Conda module:
 ```
 module load python
