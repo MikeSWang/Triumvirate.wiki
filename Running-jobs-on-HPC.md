@@ -35,7 +35,7 @@ export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
 
 `--ntasks=1` ensures that only one process using `<num-threads>` threads is run when you have been allocated an entire node of more than your requested CPU cores. The environmental variable `SLURM_CPUS_PER_TASK` is automatically set to `<num-threads>` in the Slurm directive.
 
-We recommend a value of `<num-threads>` that is no greater than 32 on NERSC Perlmutter for Triumvirate versions >0.2.2 as of October 2023 (and no greater than 16 for earlier versions).
+We recommend a value of `<num-threads>` that is no greater than 64 on NERSC Perlmutter for Triumvirate versions >=0.4.0 as of November 2023 (and no greater than 32 for >0.2.2,<0.4.0, no greater than 16 for <=0.2.2).
 
 In addition, the following process affinity settings are found to be performant:
 ```
