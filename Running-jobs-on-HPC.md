@@ -109,11 +109,14 @@ You can adapt it to run the installed Python package:
 
 # -- Set-up --------------------------------------------------------------
 
+# Change to the project directory
 cd <repo>
 
+# Load the modules needed for runtime dependencies
 module load cray-fftw
 module load python
 
+# Set multithreading
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 export OMP_PLACES=threads
 export OMP_PROC_BIND=spread
