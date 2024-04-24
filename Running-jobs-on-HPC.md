@@ -111,8 +111,8 @@ You can adapt it to run the installed Python package:
 
 cd <repo>
 
-module load gsl
 module load cray-fftw
+module load python
 
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 export OMP_PLACES=threads
