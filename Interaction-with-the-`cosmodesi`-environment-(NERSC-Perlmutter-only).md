@@ -42,9 +42,9 @@ $ make -j install useomp=true
 
 Run
 ```console
-$ python -c "from triumvirate._valid_install import validate_installation; validate_installation()"
+$ python -c "from triumvirate import validate_installation as vi; vi()"
 ```
-which should return
+which should print out
 ```
 Installation of Triumvirate has been validated.
 ```
