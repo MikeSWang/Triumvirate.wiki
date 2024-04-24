@@ -14,7 +14,7 @@ If you have not yet installed Triumvirate, read through this [wiki](https://gith
 
 The following build dependencies also appear to be runtime dependencies:
 ```
-module load gsl cray-fftw
+module load cray-fftw
 ```
 
 
