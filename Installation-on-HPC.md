@@ -60,7 +60,7 @@ returns a non-empty string.
 
 To check it is installed *correctly*, use this non-public function:
 ```
-from triumvirate._valid_install import validate_installation
-validate_installation()
+from triumvirate import validate_installation as vi
+vi()
 ```
 It should return `True` and print out the message "Installation of Triumvirate has been validated.".
