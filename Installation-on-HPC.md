@@ -63,5 +63,6 @@ To check it is installed *correctly*, use this non-public function in Python:
 >>> from triumvirate import validate_installation as vi
 >>> vi()
 Installation of Triumvirate has been validated.
+True
 ```
 It should return `True` and print out the message "Installation of Triumvirate has been validated.".
