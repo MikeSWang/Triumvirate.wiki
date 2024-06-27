@@ -14,19 +14,19 @@ If you have not yet installed Triumvirate, read through this [wiki](https://gith
 
 The following build dependencies also appear to be runtime dependencies:
 ```console
-module load cray-fftw
+$ module load cray-fftw
 ```
 
 
 ### OpenMP parallelisation
 
 Specify the number of threads in your batch script:
-```
+```shell
 #SBATCH --cpus-per-task=<num-threads>
 ```
 
 To be certain the correct number of threads are used, also add the following lines:
-```
+```shell
 #SBATCH --ntasks=1
 
 export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
@@ -38,7 +38,7 @@ export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
 We recommend a value of `<num-threads>` that is no greater than 64 on NERSC Perlmutter for Triumvirate versions >=0.4.0 as of November 2023 (and no greater than 32 for >0.2.2,<0.4.0, no greater than 16 for <=0.2.2).
 
 In addition, the following process affinity settings are found to be performant:
-```
+```shell
 export OMP_PLACES=threads
 export OMP_PROC_BIND=spread
 ```
@@ -47,18 +47,18 @@ export OMP_PROC_BIND=spread
 ### Log messages
 
 Triumvirate records log messages for tracking purposes. To make the log messages appear in `stdout` as soon as possible, add the `--unbuffered` option to `srun` for whatever command you execute, e.g.
-```
+```shell
 srun --unbuffered triumvirate[...]
 ```
 or
-```
+```shell
 srun --unbuffered python[...]
 ```
 
 ### Sample batch script
 
 As an example (which may require modification for your own use), here is a simplified batch script I use to execute the C++ program:
-```
+```shell
 #!/bin/bash
 
 #SBATCH --job-name=triumvirate
@@ -95,7 +95,7 @@ srun --unbuffered ${exe} <parameter-file.ini>
 ```
 
 You can adapt it to run the installed Python package:
-```
+```shell
 #!/bin/bash
 
 #SBATCH --job-name=triumvirate
