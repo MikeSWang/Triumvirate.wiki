@@ -36,7 +36,7 @@ On a macOS machine, suppose I have the OpenMP shared library `${CONDA_PREFIX}/li
 First, back up the OpenMP shared library bundled by the Pip-installation wheel with a different filename:
 ```console
 $ pip_bundled_libomp=${CONDA_PREFIX}/lib/python3.10/site-packages/triumvirate/.dylibs/libomp.dylib
-$ mv ${pip_bundled_libomp} ${pip_bundled_libomp}.original
+$ mv ${pip_bundled_libomp} ${pip_bundled_libomp}.bak
 ```
 
 Then, make a symbolic link from the old path to the Conda-installed OpenMP library:
@@ -46,5 +46,11 @@ $ ln -s ${conda_env_libomp} ${pip_bundled_libomp}
 ```
 
 Voila, your installation validation should work now, but don't forget the lesson above!
+
+To restore the change made, simply:
+```console
+$ rm ${pip_bundled_libomp}
+$ mv ${pip_bundled_libomp}.bak ${pip_bundled_libomp}
+```
 
 A similar solution should work on Linux machines too.
