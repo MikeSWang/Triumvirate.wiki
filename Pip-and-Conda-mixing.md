@@ -21,7 +21,7 @@ Her's some reading for you:
 - [Conflicting binary extensions in different packages](https://discuss.python.org/t/conflicting-binary-extensions-in-different-packages/25332)
 - [BLAS, LAPACK and OpenMP](https://pypackaging-native.github.io/key-issues/native-dependencies/blas_openmp/)
 
-## What's the solution
+## What's the solution?
 
 Ideally, always follow this:
 > [!TIP]
