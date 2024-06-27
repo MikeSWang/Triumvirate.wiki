@@ -7,9 +7,9 @@ On HPCs (such as NERSC Perlmutter), it is recommended that you install Triumvira
 
 In a *clean* login-shell session, change to the directory where you want keep the Triumvirate code repository. Clone and enter the repository:
 ```console
-cd <repo-dir>
-git clone https://github.com/MikeSWang/Triumvirate.git
-cd Triumvirate/
+$ cd <repo-dir>
+$ git clone https://github.com/MikeSWang/Triumvirate.git
+$ cd Triumvirate/
 ```
 
 
@@ -19,14 +19,14 @@ Load the necessary HPC software modules which may include the compiler/package m
 
 For NERSC Perlmutter, the following is/are needed:
 ```console
-module load cray-fftw
+$ module load cray-fftw
 ```
 
 ❕ GSL was treated as a module before on NERSC, but it is now a system-wide library that does not need to be explicitly loaded.
 
 If you use the Python interface of Triumvirate, you also need the Python/Conda module:
 ```console
-module load python
+$ module load python
 ```
 
 
@@ -34,16 +34,16 @@ module load python
 
 It is recommended that you install the Python package in a separate dedicated Conda environment:
 ```console
-conda create -n <env>
-conda activate <env>
+$ conda create -n <env>
+$ conda activate <env>
 ```
 
 ## Build and install
 
 In general, execute
-```console
-make clean
-make -j install useomp=true
+```shell
+$ make clean
+$ make -j install useomp=true
 ```
 to install an OpenMP-enabled version of Triumvirate.
 
@@ -54,13 +54,14 @@ Replace `install` above with `cppinstall` or `pyinstall` if you only need the C+
 
 To check the Python package is installed, see if
 ```console
-pip list | grep 'Triumvirate'
+$ pip list | grep 'Triumvirate'
 ```
 returns a non-empty string.
 
 To check it is installed *correctly*, use this non-public function in Python:
 ```python
-from triumvirate import validate_installation as vi
-vi()
+>>> from triumvirate import validate_installation as vi
+>>> vi()
+Installation of Triumvirate has been validated.
 ```
 It should return `True` and print out the message "Installation of Triumvirate has been validated.".
