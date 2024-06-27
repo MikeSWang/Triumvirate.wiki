@@ -1,8 +1,8 @@
 ## Dependency conflict
 
 Suppose you have a Conda environment 'test' with Python and NumPy already installed (through `conda install`), and then have installed `triumvirate` using Pip. When validating the installation with
-```shell
-python -c 'from triumvirate import validate_installation as vi; vi()'
+```console
+$ python -c 'from triumvirate import validate_installation as vi; vi()'
 ```
 you might encounter dependency library conflicts such as this one with OpenMP:
 
@@ -10,8 +10,8 @@ you might encounter dependency library conflicts such as this one with OpenMP:
 OMP: Hint This means that multiple copies of the OpenMP runtime have been linked into the program. That is dangerous, since it can degrade performance or cause incorrect results. The best thing to do is to ensure that only a single OpenMP runtime is linked into the process, e.g. by avoiding static linking of the OpenMP runtime in any library. As an unsafe, unsupported, undocumented workaround you can set the environment variable KMP_DUPLICATE_LIB_OK=TRUE to allow the program to continue to execute, but that may cause crashes or silently produce incorrect results. For more information, please see http://openmp.llvm.org/
 
 You then try the suggested hack:
-```shell
-export KMP_DUPLICATE_LIB_OK=TRUE
+```console
+$ export KMP_DUPLICATE_LIB_OK=TRUE
 ```
 but the validation either hangs, or results in some other error.
 
@@ -34,15 +34,15 @@ If you insist on a hack, use the OpenMP library provided in the Conda environmen
 On a macOS machine, suppose I have the OpenMP shared library `${CONDA_PREFIX}/lib/libomp.dylib` from my Conda environment, but my Pip-installed `triumvirate` loads `${CONDA_PREFIX}/lib/python3.10/site-packages/triumvirate/.dylibs/libomp.dylib` instead, which comes bundled in the distributed wheel.
 
 First, back up the OpenMP shared library bundled by the Pip-installation wheel with a different filename:
-```shell
-pip_bundled_libomp=${CONDA_PREFIX}/lib/python3.10/site-packages/triumvirate/.dylibs/libomp.dylib
-mv ${pip_bundled_libomp} ${pip_bundled_libomp}.original
+```console
+$ pip_bundled_libomp=${CONDA_PREFIX}/lib/python3.10/site-packages/triumvirate/.dylibs/libomp.dylib
+$ mv ${pip_bundled_libomp} ${pip_bundled_libomp}.original
 ```
 
 Then, make a symbolic link from the old path to the Conda-installed OpenMP library:
-```shell
-conda_env_libomp=${CONDA_PREFIX}/lib/libomp.dylib
-ln -s ${conda_env_libomp} ${pip_bundled_libomp}
+```console
+$ conda_env_libomp=${CONDA_PREFIX}/lib/libomp.dylib
+$ ln -s ${conda_env_libomp} ${pip_bundled_libomp}
 ```
 
 Voila, your installation validation should work now, but don't forget the lesson above!
