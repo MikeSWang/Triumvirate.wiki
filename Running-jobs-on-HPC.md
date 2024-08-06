@@ -13,7 +13,7 @@ If you have not yet installed Triumvirate, read through this [wiki](https://gith
 ### Runtime module dependencies
 
 The following build dependencies also appear to be runtime dependencies:
-```bash session
+```sh
 module load cray-fftw
 ```
 
