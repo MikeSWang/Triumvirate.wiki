@@ -6,7 +6,7 @@ On HPCs (such as NERSC Perlmutter), it is recommended that you install Triumvira
 ## Clone the repository
 
 In a *clean* login-shell session, change to the directory where you want keep the Triumvirate code repository. Clone and enter the repository:
-```bash session
+```sh
 cd <repo-dir>
 git clone https://github.com/MikeSWang/Triumvirate.git
 cd Triumvirate/
@@ -18,14 +18,14 @@ cd Triumvirate/
 Load the necessary HPC software modules which may include the compiler/package manager and dependencies such as OpenMP, GSL and FFTW.
 
 For NERSC Perlmutter, the following is/are needed:
-```bash session
+```sh
 module load cray-fftw
 ```
 
 ❕ GSL was treated as a module before on NERSC, but it is now a system-wide library that does not need to be explicitly loaded.
 
 If you use the Python interface of Triumvirate, you also need the Python/Conda module:
-```bash session
+```sh
 module load python
 ```
 
@@ -33,7 +33,7 @@ module load python
 ## Set up the environment (Python only)
 
 It is recommended that you install the Python package in a separate dedicated Conda environment:
-```bash session
+```sh
 conda create -n <env>
 conda activate <env>
 ```
@@ -41,7 +41,7 @@ conda activate <env>
 ## Build and install
 
 In general, execute
-```bash session
+```sh
 make clean
 make -j install useomp=true
 ```
@@ -53,7 +53,7 @@ Replace `install` above with `cppinstall` or `pyinstall` if you only need the C+
 ## Checks and validation (Python only)
 
 To check the Python package is installed, see if
-```bash session
+```sh
 pip list | grep 'Triumvirate'
 ```
 returns a non-empty string.
