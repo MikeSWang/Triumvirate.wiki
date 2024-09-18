@@ -103,4 +103,6 @@ if __name__ == '__main__':
         wc=catalogue_data['WEIGHT_FKP'],
     )
 
+    # Continue your script after here...
+
 ```
