@@ -9,7 +9,7 @@
   - HPC-specific instructions
     * [DiRAC HPCs][hpc-dirac]
     * [Interaction with NERSC Perlmutter `cosmodesi`][hpc-nersc-perlmutter-cosmodesi]
-* Code snippers
+* Code snippets
   - [Catalogue conversion][code-catalogue]
 
 [home]: https://github.com/MikeSWang/Triumvirate/wiki
