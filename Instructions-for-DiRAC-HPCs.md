@@ -154,4 +154,4 @@ Loading the ``Python/conda3-2023.09`` may prompt you to run the following in the
 eval "$(/cosma/local/anaconda3/202309/bin/conda shell.bash hook)"
 ```
 
-The other element that needs changing is the partition name in the batch script. See this [COSMA8 webpage](https://cosma.readthedocs.io/en/latest/queue.html) for what partitions you should use.
+The other element that needs changing is the partition name in the batch script. See this [COSMA8 webpage](https://cosma.readthedocs.io/en/latest/queue.html) for what partitions you should use, although we recommend ``cosma8`` by default if you set the number of CPUs to 128 in your job script.
