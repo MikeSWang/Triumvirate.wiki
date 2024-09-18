@@ -58,7 +58,7 @@ pip list | grep 'Triumvirate'
 ```
 returns a non-empty string.
 
-To check it is installed *correctly*, use this non-public function in Python:
+To check it is installed *correctly*, use this function in Python:
 ```pycon
 >>> from triumvirate import validate_installation as vi
 >>> vi()
