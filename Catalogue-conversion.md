@@ -4,7 +4,8 @@ If your catalogue is in sky coordinates ``'RA'``, ``'DEC'`` and ``'Z'`` (case-se
 
 ```python
 """Construct a :class:`~triumvirate.catalogue.ParticleCatalogue` instance
-from a FITS file containing sky coordinates and redshifts.
+from a catalogue file (text, FITS, HDF5 etc.) containing sky coordinates
+and redshifts.
 
 """
 import astropy.units as u
