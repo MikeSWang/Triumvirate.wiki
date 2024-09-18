@@ -1,4 +1,4 @@
-This page gives step-by-step instructions for the installation and running of ``Triumvirate`` in development mode on DiRAC HPCs including DIaL3 and COSMA8.
+This page gives step-by-step instructions for the installation and running of ``Triumvirate`` in _development mode_ on DiRAC HPCs including DIaL3 and COSMA8.
 
 
 # DIaL3
@@ -140,4 +140,18 @@ srun --unbuffered python <python-script>
 
 # COSMA8
 
-Instructions to be added...
+The instructions for COSMA8 are nearly identical, but we recommend the following modules:
+```
+module load gnu_comp/14.1.0
+module load openmpi/5.0.3
+module load gsl/2.8
+module load fftw/3.3.10
+module load python/conda3-2023.09
+```
+
+Loading the ``Python/conda3-2023.09`` may prompt you to run the following in the shell:
+```
+eval "$(/cosma/local/anaconda3/202309/bin/conda shell.bash hook)"
+```
+
+The other element that needs changing is the partition name in the batch script. See this [COSMA8 webpage](https://cosma.readthedocs.io/en/latest/queue.html) for what partitions you should use.
