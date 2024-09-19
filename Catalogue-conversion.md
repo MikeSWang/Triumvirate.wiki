@@ -10,7 +10,7 @@ and redshifts.
 """
 import astropy.units as u
 from astropy.coordinates import SkyCoord
-from astropy.cosmology import Cosmology, Planck15, Planck18
+from astropy.cosmology import FlatLambdaCDM, Planck15, Planck18
 from astropy.table import Table
 
 from triumvirate.catalogue import ParticleCatalogue
@@ -31,19 +31,14 @@ def get_fiducial_cosmology(name='desi'):
 
     """
     COSMO = {
-        'desi': Cosmology(
-            h=0.6736,
-            Omega0_b=0.04930,
-            Omega0_cdm=0.2645,
-            A_s=2.083e-09,
-            n_s=0.9649,
+        'desi': FlatLambdaCDM(
+            H0=67.36,
+            Om0=0.3138,
+            Ob0=0.0493,
+            Tcmb0=2.7255,
+            Neff=3.045998221453422,
+            m_nu=[0.06, 0., 0.],
         ),
-        'boss': Cosmology(
-            h=0.676,
-            Omega0_b=0.0481,
-            Omega0_cdm=0.262,
-            n_s=0.96,
-        ).match(sigma8=0.80),
         'planck15': Planck15,
         'planck18': Planck18,
     }
