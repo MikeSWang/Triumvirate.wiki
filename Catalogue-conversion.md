@@ -21,7 +21,7 @@ def get_fiducial_cosmology(name='desi'):
 
     Parameters
     ----------
-    name : {'desi', 'boss', 'planck15', 'planck18'}, optional
+    name : {'desi', 'planck15', 'planck18'}, optional
         Name of the fiducial model (default is 'desi').
 
     Returns
