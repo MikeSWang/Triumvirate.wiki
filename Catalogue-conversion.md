@@ -4,8 +4,8 @@ If your catalogue is in sky coordinates ``'RA'``, ``'DEC'`` and ``'Z'`` (case-se
 
 ```python
 """Construct a :class:`~triumvirate.catalogue.ParticleCatalogue` instance
-from (a) catalogue file(s) (text, FITS, HDF5 etc.) containing sky coordinates
-and redshifts.
+from (a) catalogue file(s) (text, FITS, HDF5 etc.) containing sky
+coordinates and redshifts.
 
 """
 from glob import glob
