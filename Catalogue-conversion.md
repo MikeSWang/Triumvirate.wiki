@@ -49,7 +49,7 @@ def get_fiducial_cosmology(name='desi'):
     return COSMO[name]
 
 
-def read_sky_catalogue(catalogue_filepath, cosmo='desi', nfiles=None):
+def read_sky_catalogue(catalogue_filepath, cosmo='desi', nfile=None):
     r"""Read (a) catalogue files containing sky coordinates and add
     Cartesian coordinates in units of :math:`h^{-1}\,\mathrm{Mpc}`.
 
