@@ -1,6 +1,6 @@
 ``Triumvirate`` reads catalogue data and files assuming they contain the Cartesian coordinate columns ``'x'``, ``'y'`` and ``'z'``.
 
-If your catalogue is in sky coordinates ``'RA'``, ``'DEC'`` and ``'Z'`` (case-sensitive), you can perform the coordinate transform following the demo Python script below. No additional packages need to be installed as the one(s) needed here are dependencies of ``triumvirate``.
+If your catalogue is in sky coordinates ``'RA'``, ``'DEC'`` and ``'Z'`` (case-sensitive), you can perform the coordinate transform following the demo Python script below, which can also read in multiple catalogue files using glob patterns. No additional packages need to be installed as the one(s) needed here are dependencies of ``triumvirate``.
 
 ```python
 """Construct a :class:`~triumvirate.catalogue.ParticleCatalogue` instance
@@ -8,7 +8,10 @@ from a catalogue file (text, FITS, HDF5 etc.) containing sky coordinates
 and redshifts.
 
 """
+from glob import glob
+
 import astropy.units as u
+import numpy as np
 from astropy.coordinates import SkyCoord
 from astropy.cosmology import FlatLambdaCDM, Planck15, Planck18
 from astropy.table import Table
@@ -46,17 +49,21 @@ def get_fiducial_cosmology(name='desi'):
     return COSMO[name]
 
 
-def read_sky_catalogue(catalogue_filepath, cosmo='desi'):
-    r"""Read a catalogue file containing sky coordinates and add Cartesian
-    coordinates in units of :math:`h^{-1}\,\mathrm{Mpc}`.
+def read_sky_catalogue(catalogue_filepath, cosmo='desi', nfiles=None):
+    r"""Read (a) catalogue files containing sky coordinates and add
+    Cartesian coordinates in units of :math:`h^{-1}\,\mathrm{Mpc}`.
 
     Parameters
     ----------
-    catalogue_filepath : str
-        File path to the catalogue containing sky coordinate columns
-        'RA', 'DEC' and 'Z'.
+    catalogue_filepath : str or Path-like
+        File path or glob pattern to the catalogue(s) containing sky
+        coordinate columns 'RA', 'DEC' and 'Z'.
     cosmo : {'desi', 'boss', 'planck15', 'planck18'}, optional
         Name of the fiducial cosmology (default is 'desi').
+    nfile : int, optional
+        Maximum number of files if multiple are read in.  If `None`
+        (default), all matched files are read in and concatenated
+        after sorting by filename.
 
     Returns
     -------
@@ -65,8 +72,15 @@ def read_sky_catalogue(catalogue_filepath, cosmo='desi'):
         coordinate columns 'x', 'y' and 'z'.
 
     """
-    # Read the catalogue file as a data table.
-    datatab = Table.read(catalogue_filepath)
+    # Read the catalogue file(s) as a data table.
+    datatabs = []
+    ifile = 0
+    for cfpath in sorted(glob(catalogue_filepath)):
+        datatabs.append(Table.read(cfpath))
+        ifile += 1
+        if nfile is not None and ifile == nfile:
+            break
+    datatab = np.concatenate(datatabs)
 
     # Extract sky coordinates.
     ra, dec = datatab['RA'] * u.degree, datatab['DEC'] * u.degree
